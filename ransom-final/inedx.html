@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Ransom - Lil Tecca | Synchronized Lyrics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #0f0f23 100%);
+            min-height: 100vh;
+            padding: 16px;
+        }
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+        .player-card {
+            background: rgba(20, 25, 45, 0.94);
+            backdrop-filter: blur(20px);
+            border-radius: 44px;
+            padding: 24px 20px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .song-info {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .cover {
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(145deg, #ff6b6b, #4ecdc4);
+            border-radius: 32px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        .cover i {
+            font-size: 55px;
+            color: white;
+        }
+        .song-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .artist {
+            color: #aaa;
+            font-size: 0.85rem;
+            margin-top: 6px;
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            margin: 20px 0;
+        }
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: white;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+        .play-pause {
+            background: #ff6b6b;
+            width: 68px;
+            height: 68px;
+            font-size: 28px;
+            box-shadow: 0 4px 20px rgba(255, 107, 107, 0.4);
+        }
+        .ctrl-btn:hover {
+            transform: scale(1.08);
+            background: #ff6b6b;
+        }
+        .progress-area {
+            margin: 15px 0;
+        }
+        .time-slider {
+            width: 100%;
+            height: 4px;
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .time-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 0.7rem;
+            margin-top: 8px;
+        }
+        .lyrics-section {
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 32px;
+            padding: 20px 12px;
+            max-height: 480px;
+            overflow-y: auto;
+            margin-top: 20px;
+            scroll-behavior: smooth;
+        }
+        .lyrics-section::-webkit-scrollbar {
+            width: 3px;
+        }
+        .lyrics-section::-webkit-scrollbar-thumb {
+            background: #ff6b6b;
+            border-radius: 10px;
+        }
+        .lyric-line {
+            font-size: 1rem;
+            padding: 12px 16px;
+            margin: 6px 0;
+            border-radius: 50px;
+            color: #b8c0d0;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+        .lyric-line.active {
+            background: rgba(255, 107, 107, 0.25);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.15rem;
+            border-right: 3px solid #ff6b6b;
+        }
+        .status {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #ff6b6b;
+            margin-top: 15px;
+        }
+        .instruction {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #888;
+            margin-top: 12px;
+        }
+        .time-indicator {
+            text-align: center;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #ff6b6b;
+            margin-top: 8px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="player-card">
+        <div class="song-info">
+            <div class="cover">
+                <i class="fas fa-crown"></i>
+            </div>
+            <div class="song-title">RANSOM</div>
+            <div class="artist">Lil Tecca 🎤 | Synchronized Lyrics</div>
+        </div>
+
+        <!-- الأغنية مضمنة مباشرة - ضع ملف ransom.mp3 في نفس المجلد -->
+        <audio id="audioPlayer" preload="auto">
+            <source src="ransom.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="controls">
+            <button class="ctrl-btn" id="rewindBtn"><i class="fas fa-backward-step"></i></button>
+            <button class="ctrl-btn play-pause" id="playPauseBtn"><i class="fas fa-play"></i></button>
+            <button class="ctrl-btn" id="forwardBtn"><i class="fas fa-forward-step"></i></button>
+        </div>
+
+        <div class="progress-area">
+            <input type="range" id="progressSlider" class="time-slider" value="0" step="0.01">
+            <div class="time-display">
+                <span id="currentTime">0:00</span>
+                <span id="durationTime">0:00</span>
+            </div>
+        </div>
+
+        <div class="time-indicator">
+            <i class="fas fa-clock"></i> الوقت الحالي: <strong id="currentTimeDisplay">0.00</strong> ثانية
+        </div>
+
+        <div class="lyrics-section" id="lyricsContainer">
+            <div style="text-align: center; color: #666; padding: 40px;">
+                <i class="fas fa-music fa-2x"></i><br><br>
+                📝 جاري تحميل الكلمات...
+            </div>
+        </div>
+
+        <div class="status">
+            <i class="fas fa-sync-alt"></i> كلمات متزامنة | Lil Tecca - Ransom
+        </div>
+        <div class="instruction">
+            💡 اضغط على أي سطر للانتقال إلى ذلك التوقيت
+        </div>
+    </div>
+</div>
+
+<script>
+    const timedLyrics = [
+        { start: 4.23, text: "TURN YOU TO DANCER" }, { start: 7.78, text: "YEAH" },
+        { start: 9.19, text: "INTERNET MONEY, BI***" }, { start: 10.52, text: "I GOT BLACK, I GOT WHITE" },
+        { start: 11.52, text: "WHAT YOU WANT" }, { start: 12.73, text: "HOP OUTSIDE A GHOST AND" },
+        { start: 13.91, text: "HOP UP IN PHANTOM" }, { start: 15.26, text: "I KNOW I'M BOUT" },
+        { start: 16.25, text: "TO BLOW, I AIN'T DUMB" }, { start: 18.07, text: "THEY TRY TO TAKE MY FLOW" },
+        { start: 19.20, text: "I TAKE THEY ASS FOR RANSOM" }, { start: 20.63, text: "I KNOW THAT I'M GONE" },
+        { start: 21.86, text: "THEY SEE ME BLOWIN UP, NOW" }, { start: 23.03, text: "THEY SAY THEY WANT SOME" },
+        { start: 24.53, text: "I GOT TWO TWIN GLOCKS" }, { start: 25.66, text: "TURN YOU TO A DANCER" },
+        { start: 27.17, text: "I SEE TWO TWIN OPPS" }, { start: 28.52, text: "LEAVE 'EM ON A BANNER" },
+        { start: 29.91, text: "AND I GOT TWO THICK THOTS" }, { start: 31.14, text: "WANNA LINK THE GANG, YEAH" },
+        { start: 32.04, text: "I GOT RED, I GOT BLUE" }, { start: 33.08, text: "WHAT YOU WANT" },
+        { start: 34.00, text: "THE CHANEL OR BALENCIAGA" }, { start: 35.44, text: "LOUIS AND VUITTON" },
+        { start: 36.78, text: "SHE KNOW I GOT THE FENDI" }, { start: 37.81, text: "PRADA WHEN I HIT MILAN" },
+        { start: 39.28, text: "I NEEDED ME A DIE OR RIDER" }, { start: 41.06, text: "I NEED ME THE ONE" },
+        { start: 41.97, text: "I STARTED FROM THE BOTTOM" }, { start: 43.30, text: "YOU COULD SEE" },
+        { start: 43.74, text: "THE WAY I STUNT" }, { start: 44.55, text: "I WANT ALL THE DIAMONDS" },
+        { start: 45.75, text: "I WANT THAT S" }, { start: 46.43, text: "TO WEIGH A TON" },
+        { start: 47.18, text: "THE OPPS, THEY" }, { start: 47.83, text: "TRYNA LINE ME 'CAUSE" },
+        { start: 48.82, text: "THEY HATE THE" }, { start: 49.25, text: "PLACE I'M FROM" },
+        { start: 49.77, text: "BUT THEME NI**S" }, { start: 50.66, text: "DON'T KNOW ME" },
+        { start: 51.14, text: "THEY JUST KNOW" }, { start: 51.71, text: "THE PLACE I'M FROM" },
+        { start: 52.86, text: "I GOT LOTS OF SHAWTIES" }, { start: 53.85, text: "TRYNA PULL UP TO MY PLACE" },
+        { start: 55.34, text: "BUT YOU AIN'T WANT" }, { start: 55.96, text: "ME LAST YEAR" },
+        { start: 56.44, text: "SO JUST GET UP OUT MY FACE" }, { start: 57.96, text: "THEY ALL UP IN MY INBOX, SO" },
+        { start: 59.31, text: "I KNOW THEY WANT A TASTE" }, { start: 60.61, text: "I KNOW THEY WANT" },
+        { start: 61.28, text: "MY DOWNFALL" }, { start: 62.00, text: "LIL' NI** ARE YOU LACED" },
+        { start: 63.62, text: "I GOT BLACK, I GOT WHITE" }, { start: 65.10, text: "WHAT YOU WANT" },
+        { start: 66.14, text: "HOP OUTSIDE A GHOST AND" }, { start: 67.21, text: "HOP UP IN A PHANTOM" },
+        { start: 68.50, text: "I KNOW I'M BOUT" }, { start: 69.58, text: "TO BLOW, I AIN'T DUMB" },
+        { start: 71.30, text: "THEY TRY TO TAKE MY FLOW" }, { start: 72.38, text: "I TAKE THEY ASS FOR RANSOM" },
+        { start: 73.85, text: "I KNOW THAT I'M GONE" }, { start: 75.29, text: "THEY SEE ME BLOWIN UP, NOW" },
+        { start: 76.37, text: "THEY SAY THEY WANT SOME" }, { start: 77.76, text: "I GOT TWO TWIN GLOCKS" },
+        { start: 79.08, text: "TURN YOU TO A DANCER" }, { start: 80.35, text: "I SEE TWO TWIN OPPS" },
+        { start: 81.67, text: "LEAVE 'EM ON A BANNER" }, { start: 83.08, text: "AND I GOT TWO THICK THOTS" },
+        { start: 84.34, text: "WANNA LINK THE GANG, YEAH" }, { start: 85.18, text: "I GOT BLACK, I GOT WHITE" },
+        { start: 86.49, text: "WHAT YOU WANT" }, { start: 87.23, text: "HOP OUTSIDE A GHOST AND" },
+        { start: 88.49, text: "HOP UP IN A PHANTOM" }, { start: 89.91, text: "I KNOW I'M BOUT" },
+        { start: 90.65, text: "TO BLOW, I AIN'T DUMB" }, { start: 92.63, text: "THEY TRY TO TAKE MY FLOW" },
+        { start: 93.84, text: "I TAKE THEY ASS FOR RANSOM" }, { start: 95.15, text: "I KNOW THAT I'M GONE" },
+        { start: 96.72, text: "THEY SEE ME BLOWIN UP, NOW" }, { start: 97.73, text: "THEY SAY THEY WANT SOME" },
+        { start: 99.05, text: "I GOT TWO TWIN GLOCKS" }, { start: 100.35, text: "TURN YOU TO A DANCER" },
+        { start: 101.69, text: "I SEE TWO TWIN OPPS" }, { start: 103.08, text: "LEAVE 'EM ON A BANNER" },
+        { start: 104.47, text: "AND I GOT TWO THICK THOTS" }, { start: 105.88, text: "WANNA LINK THE GANG, YEAH" }
+    ];
+
+    const audio = document.getElementById('audioPlayer');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const progressSlider = document.getElementById('progressSlider');
+    const currentTimeSpan = document.getElementById('currentTime');
+    const durationSpan = document.getElementById('durationTime');
+    const lyricsContainer = document.getElementById('lyricsContainer');
+    const currentTimeDisplaySpan = document.getElementById('currentTimeDisplay');
+
+    let lyricsElements = [];
+    let currentActiveIndex = -1;
+    let animationId = null;
+
+    function buildLyricsUI() {
+        lyricsContainer.innerHTML = '';
+        lyricsElements = [];
+        timedLyrics.forEach((line) => {
+            const div = document.createElement('div');
+            div.className = 'lyric-line';
+            div.textContent = line.text;
+            div.addEventListener('click', () => {
+                if (audio.duration) audio.currentTime = line.start;
+                if (audio.paused) audio.play();
+            });
+            lyricsContainer.appendChild(div);
+            lyricsElements.push(div);
+        });
+        updateActiveLyric(audio.currentTime);
+    }
+
+    function updateActiveLyric(currentTime) {
+        if (!lyricsElements.length) return;
+        let newActiveIndex = -1;
+        for (let i = timedLyrics.length - 1; i >= 0; i--) {
+            if (currentTime >= timedLyrics[i].start) { newActiveIndex = i; break; }
+        }
+        if (newActiveIndex !== currentActiveIndex) {
+            lyricsElements.forEach(el => el.classList.remove('active'));
+            if (newActiveIndex !== -1 && lyricsElements[newActiveIndex]) {
+                lyricsElements[newActiveIndex].classList.add('active');
+                lyricsElements[newActiveIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            currentActiveIndex = newActiveIndex;
+        }
+    }
+
+    function formatTime(seconds) {
+        if (isNaN(seconds)) return "0:00";
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function updateProgress() {
+        if (!isNaN(audio.duration) && audio.duration !== Infinity && audio.duration > 0) {
+            progressSlider.value = (audio.currentTime / audio.duration) * 100;
+            currentTimeSpan.textContent = formatTime(audio.currentTime);
+            durationSpan.textContent = formatTime(audio.duration);
+        }
+        currentTimeDisplaySpan.textContent = audio.currentTime.toFixed(2);
+        updateActiveLyric(audio.currentTime);
+    }
+
+    function togglePlayPause() {
+        if (audio.paused) audio.play(); else audio.pause();
+        updatePlayPauseIcon();
+    }
+
+    function updatePlayPauseIcon() {
+        playPauseBtn.innerHTML = audio.paused ? '<i class="fas fa-play"></i>' : '<i class="fas fa-pause"></i>';
+    }
+
+    progressSlider.addEventListener('input', (e) => {
+        if (audio.duration) audio.currentTime = (e.target.value / 100) * audio.duration;
+    });
+    playPauseBtn.addEventListener('click', togglePlayPause);
+    document.getElementById('rewindBtn').addEventListener('click', () => audio.currentTime -= 5);
+    document.getElementById('forwardBtn').addEventListener('click', () => audio.currentTime += 5);
+    audio.addEventListener('play', updatePlayPauseIcon);
+    audio.addEventListener('pause', updatePlayPauseIcon);
+    audio.addEventListener('loadedmetadata', () => durationSpan.textContent = formatTime(audio.duration));
+    audio.addEventListener('error', () => alert("خطأ: تأكد من وجود ملف ransom.mp3 في نفس المجلد"));
+
+    function startLoop() {
+        if (animationId) cancelAnimationFrame(animationId);
+        function loop() { updateProgress(); animationId = requestAnimationFrame(loop); }
+        loop();
+    }
+
+    buildLyricsUI();
+    startLoop();
+</script>
+</body>
+</html>
